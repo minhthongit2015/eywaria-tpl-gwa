@@ -1,0 +1,27 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-gwa",
+      "displayName": "Google Workspace add-on",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach"
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-gwa-addon",
+      "name": "Google Workspace add-on",
+      "kind": "google-workspace-addon",
+      "channels": ["apps-script"],
+      "path": "packages/addon",
+      "eywarian": "eywaria-tpl-gwa",
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}
